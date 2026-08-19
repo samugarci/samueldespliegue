@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Starts a local MongoDB instance for the hotel reservations API.
-# Idempotent: safe to run on every boot; it exits early if mongod is already up.
+# Bring up a local MongoDB instance for the hotel reservations API.
+# Idempotent: exits early if mongod is already responding, otherwise starts a
+# forked (daemonized) mongod and waits until it is ready to accept connections.
 set -euo pipefail
 
 DATA_DIR="${MONGO_DATA_DIR:-$HOME/.local/share/mongodb/data}"
